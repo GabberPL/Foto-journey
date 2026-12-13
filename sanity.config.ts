@@ -7,6 +7,7 @@ import { useToast } from '@sanity/ui';
 import { Icon } from '@sanity/icons';
 import { schemaTypes } from './sanity/schema';
 import PublishAllPhotosTool from './sanity/tools/PublishAllPhotosTool';
+import BulkUploadTool from './sanity/tools/BulkUploadTool';
 
 const PublishIcon = () => createElement(Icon, { symbol: 'publish' });
 
@@ -96,6 +97,12 @@ export default defineConfig({
 
   tools: (prev) => [
     ...prev,
+    {
+      name: 'bulk-upload',
+      title: 'Wgraj wiele zdjęć',
+      icon: PublishIcon,
+      component: BulkUploadTool,
+    },
     {
       name: 'publish-all-photos',
       title: 'Publikuj wszystko',

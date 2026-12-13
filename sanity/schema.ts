@@ -33,6 +33,13 @@ export const photoType = defineType({
       validation: (Rule) => Rule.required().min(1),
     }),
     defineField({
+      name: 'subcategory',
+      title: 'Podkategoria',
+      type: 'string',
+      description:
+        'Opcjonalnie: porządkuje zdjęcia wewnątrz kategorii, np. „Ślub Kuby” w Reportażach. Wpisuj zawsze identycznie (wielkość liter i spacje), żeby zdjęcia trafiły do jednej grupy. Pojawi się jako filtr w galerii po wybraniu kategorii.',
+    }),
+    defineField({
       name: 'featured',
       title: 'Wyróżnione (strona główna)',
       type: 'boolean',

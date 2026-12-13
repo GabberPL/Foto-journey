@@ -17,11 +17,13 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
 
   const activeCategory = searchParams.get('kategoria') ?? 'all';
   const activeCountry = searchParams.get('kraj');
+  const activeSubcategory = searchParams.get('podkategoria');
 
-  const setFilters = (category: string, country: string | null) => {
+  const setFilters = (category: string, country: string | null, subcategory: string | null = null) => {
     const params = new URLSearchParams();
     if (category !== 'all') params.set('kategoria', category);
     if (country) params.set('kraj', country);
+    if (subcategory && category !== 'all') params.set('podkategoria', subcategory);
     const query = params.toString();
     router.replace(query ? `/galeria?${query}` : '/galeria', { scroll: false });
   };
@@ -31,14 +33,34 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
     return Array.from(unique).sort((a, b) => a.localeCompare(b, 'pl'));
   }, [photos]);
 
-  const filteredPhotos = photos.filter((photo) => {
-    const matchesCategory = activeCategory === 'all'
+  const inActiveCategory = (photo: SanityPhoto) =>
+    activeCategory === 'all'
       ? true
       : getPhotoCategories(photo.category).some((category) => category.toLowerCase() === activeCategory.toLowerCase());
+
+  // Podkategorie dostępne w wybranej kategorii (np. „Ślub Kuby” w Reportażach)
+  const subcategories = useMemo(() => {
+    if (activeCategory === 'all') return [];
+    const unique = new Set(
+      photos
+        .filter((photo) =>
+          getPhotoCategories(photo.category).some((category) => category.toLowerCase() === activeCategory.toLowerCase()),
+        )
+        .map((photo) => photo.subcategory?.trim())
+        .filter(Boolean) as string[],
+    );
+    return Array.from(unique).sort((a, b) => a.localeCompare(b, 'pl'));
+  }, [photos, activeCategory]);
+
+  const filteredPhotos = photos.filter((photo) => {
+    const matchesCategory = inActiveCategory(photo);
+    const matchesSubcategory = !activeSubcategory || activeCategory === 'all'
+      ? true
+      : photo.subcategory?.trim() === activeSubcategory;
     const matchesCountry = !activeCountry
       ? true
       : normalizeCountryName(photo.country) === normalizeCountryName(activeCountry);
-    return matchesCategory && matchesCountry;
+    return matchesCategory && matchesSubcategory && matchesCountry;
   });
 
   return (
@@ -68,7 +90,7 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
         <div className="flex items-center gap-2">
           <select
             value={activeCountry ?? ''}
-            onChange={(e) => setFilters(activeCategory, e.target.value || null)}
+            onChange={(e) => setFilters(activeCategory, e.target.value || null, activeSubcategory)}
             className="rounded-full border border-zinc-800 bg-zinc-900/70 px-4 py-2 text-sm text-zinc-300 outline-none transition hover:border-zinc-600 focus:border-[#EAB308]"
             aria-label="Filtruj po kraju"
           >
@@ -79,7 +101,7 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
           </select>
           {activeCountry ? (
             <button
-              onClick={() => setFilters(activeCategory, null)}
+              onClick={() => setFilters(activeCategory, null, activeSubcategory)}
               className="flex items-center gap-1.5 rounded-full border border-[#EAB308]/40 bg-[#EAB308]/10 px-3 py-2 text-sm text-[#EAB308] transition hover:border-[#EAB308]"
             >
               {activeCountry} <X size={14} />
@@ -87,6 +109,29 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
           ) : null}
         </div>
       </div>
+
+      {subcategories.length > 0 ? (
+        <div className="flex flex-wrap gap-2 mb-10 -mt-4" aria-label="Podkategorie">
+          {[{ title: 'Wszystko', value: '' }, ...subcategories.map((name) => ({ title: name, value: name }))].map(
+            ({ title, value }) => {
+              const isActive = (activeSubcategory ?? '') === value;
+              return (
+                <button
+                  key={value || 'all'}
+                  onClick={() => setFilters(activeCategory, activeCountry, value || null)}
+                  className={`px-3 py-1.5 rounded-full text-xs transition-colors border ${
+                    isActive
+                      ? 'bg-[#EAB308]/10 text-[#EAB308] border-[#EAB308]/60 font-medium'
+                      : 'bg-zinc-900/50 text-zinc-400 border-zinc-800 hover:border-zinc-600'
+                  }`}
+                >
+                  {title}
+                </button>
+              );
+            },
+          )}
+        </div>
+      ) : null}
 
       <p className="mb-8 text-sm text-zinc-500">
         {filteredPhotos.length === photos.length
