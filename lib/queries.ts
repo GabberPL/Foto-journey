@@ -6,6 +6,7 @@ const PHOTO_FIELDS = `
   _id,
   title,
   category,
+  subcategory,
   featured,
   location,
   country,

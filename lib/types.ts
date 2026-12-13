@@ -12,6 +12,7 @@ export type SanityPhoto = {
   _id: string;
   title: string;
   category: string[] | string;
+  subcategory?: string;
   featured?: boolean;
   location?: string;
   country?: string;
