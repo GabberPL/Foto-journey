@@ -39,7 +39,7 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
       : getPhotoCategories(photo.category).some((category) => category.toLowerCase() === activeCategory.toLowerCase());
 
   // Podkategorie dostępne w wybranej kategorii (np. „Ślub Kuby” w Reportażach)
-  const subcategories = useMemo(() => {
+  const subcategories = (() => {
     if (activeCategory === 'all') return [];
     const unique = new Set(
       photos
@@ -50,7 +50,7 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
         .filter(Boolean) as string[],
     );
     return Array.from(unique).sort((a, b) => a.localeCompare(b, 'pl'));
-  }, [photos, activeCategory]);
+  })();
 
   const filteredPhotos = photos.filter((photo) => {
     const matchesCategory = inActiveCategory(photo);
