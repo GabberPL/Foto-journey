@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import PhotoMap from '@/components/photo-map';
-import { fetchAllPhotos } from '@/lib/queries';
+import { fetchMapPhotos } from '@/lib/queries';
 import type { CountryMarker } from '@/lib/types';
 
 export const revalidate = 60;
@@ -22,7 +22,7 @@ const countCountries = (rows: Array<{ country?: string }>): CountryMarker[] => {
 };
 
 export default async function MapPage() {
-  const photos = await fetchAllPhotos().catch(() => []);
+  const photos = await fetchMapPhotos().catch(() => []);
 
   const preciselyPinned = photos.filter((photo) => photo.coords);
   // Kraje pokazujemy zbiorczo tylko dla zdjęć bez dokładnego pinu — bez podwójnego liczenia
