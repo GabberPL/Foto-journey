@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { PHOTO_CATEGORIES } from './categories';
 import { COUNTRY_OPTIONS } from './countries';
+import CountryMultiSelectInput from './components/CountryMultiSelectInput';
 
 export const photoType = defineType({
   name: 'photo',
@@ -315,6 +316,7 @@ export const tripType = defineType({
       type: 'array',
       of: [defineArrayMember({ type: 'string' })],
       options: { list: COUNTRY_OPTIONS },
+      components: { input: CountryMultiSelectInput },
       description: 'Kraje odwiedzone podczas wyprawy — pokażą się na mini-mapie trasy.',
     }),
     defineField({
