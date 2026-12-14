@@ -38,7 +38,7 @@ export default function BulkUploadTool() {
   const [featured, setFeatured] = useState(false);
   const [country, setCountry] = useState('');
   const [location, setLocation] = useState('');
-  const [camera, setCamera] = useState('Nikon D7100');
+  const [camera, setCamera] = useState('Nikon D7200');
   const [lens, setLens] = useState('');
   const [aperture, setAperture] = useState('');
   const [speed, setSpeed] = useState('');
