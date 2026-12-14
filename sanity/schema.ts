@@ -2,6 +2,7 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 import { PHOTO_CATEGORIES } from './categories';
 import { COUNTRY_OPTIONS } from './countries';
 import CountryMultiSelectInput from './components/CountryMultiSelectInput';
+import CountrySelectInput from './components/CountrySelectInput';
 
 export const photoType = defineType({
   name: 'photo',
@@ -51,10 +52,11 @@ export const photoType = defineType({
       name: 'country',
       title: 'Kraj',
       type: 'string',
-      description: 'Zacznij wpisywać kraj, np. „Kam” i wybierz Kambodżę. Pozostaw puste, jeśli zdjęcie nie ma być na mapie.',
+      description: 'Wyszukaj kraj, np. „Kam”, i zaznacz Kambodżę. Pozostaw puste, jeśli zdjęcie nie ma być na mapie.',
       options: {
         list: COUNTRY_OPTIONS,
       },
+      components: { input: CountrySelectInput },
     }),
     defineField({
       name: 'location',
