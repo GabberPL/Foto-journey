@@ -58,6 +58,15 @@ export const fetchAllPhotos = () =>
   );
 
 /**
+ * Wszystkie zdjęcia na mapę podróży — także te podpięte do wypraw (trip.photos),
+ * które są wykluczone z galerii.
+ */
+export const fetchMapPhotos = () =>
+  client.fetch<SanityPhoto[]>(
+    `*[_type == "photo" && (defined(coordinates) || defined(image.asset->metadata.location) || defined(country))] | order(_createdAt desc) { ${PHOTO_FIELDS} }`,
+  );
+
+/**
  * Pula kadrów na stronę główną: wyróżnione (featured), a jeśli jest ich mniej niż 4 —
  * uzupełniona najnowszymi zdjęciami, żeby strona nie była pusta przed oznaczeniem puli.
  */
@@ -96,7 +105,7 @@ export const fetchCategorySummaries = async (): Promise<CategorySummary[]> => {
 
 export const fetchCountryMarkers = async (): Promise<CountryMarker[]> => {
   const rows = await client.fetch<Array<{ country?: string }>>(
-    `*[_type == "photo" && defined(country) && ${NOT_IN_TRIP_FILTER}] { country }`,
+    `*[_type == "photo" && defined(country)] { country }`,
   );
   const counts = new Map<string, number>();
   rows.forEach(({ country }) => {
