@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'O mnie',
-  description: 'Kim jestem i czym fotografuję — Nikon D7100, motocykle ADV, makro i podróże.',
+  description: 'Kim jestem i czym fotografuję — Nikon D7200, motocykle ADV, makro i podróże.',
 };
 
 export default async function AboutPage() {
@@ -37,7 +37,7 @@ export default async function AboutPage() {
             ) : (
               <>
                 <p>
-                  Fotografuję <strong className="text-white">Nikonem D7100</strong>. Nie zawodowo, lecz z potrzeby serca. Zatrzymuję chwile, które mają znaczenie.
+                  Fotografuję <strong className="text-white">Nikonem D7200</strong>. Nie zawodowo, lecz z potrzeby serca. Zatrzymuję chwile, które mają znaczenie.
                 </p>
                 <p>
                   Moje życie to ciągły ruch. Kiedy nie przemierzam bezdroży na <strong className="text-white">motocyklu ADV</strong> lub nie odkrywam egzotycznych zakątków <strong className="text-white">Tajlandii</strong>, odnajduję spokój w naturze – szczególnie w świecie <strong className="text-white">makro</strong> i wśród pająków.
@@ -52,7 +52,7 @@ export default async function AboutPage() {
           <div className="mt-10 grid grid-cols-2 gap-6 border-t border-zinc-900 pt-10">
             <div>
               <p className="text-[#EAB308] font-mono text-sm mb-1">Główny sprzęt</p>
-              <p className="text-white font-medium">{settings?.aboutEquipment?.split('·')[0]?.trim() || 'Nikon D7100'}</p>
+              <p className="text-white font-medium">{settings?.aboutEquipment?.split('·')[0]?.trim() || 'Nikon D7200'}</p>
             </div>
             <div>
               <p className="text-[#EAB308] font-mono text-sm mb-1">Ulubiony obiektyw</p>

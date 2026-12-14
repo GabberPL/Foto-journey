@@ -76,7 +76,7 @@ export const photoType = defineType({
       title: 'Dane sprzętowe (EXIF)',
       type: 'object',
       fields: [
-        defineField({ name: 'camera', title: 'Aparat', type: 'string', initialValue: 'Nikon D7100' }),
+        defineField({ name: 'camera', title: 'Aparat', type: 'string', initialValue: 'Nikon D7200' }),
         defineField({ name: 'lens', title: 'Obiektyw', type: 'string' }),
         defineField({ name: 'aperture', title: 'Przysłona (np. f/1.8)', type: 'string' }),
         defineField({ name: 'speed', title: 'Czas migawki (np. 1/500s)', type: 'string' }),
@@ -177,14 +177,14 @@ export const siteSettingsType = defineType({
       name: 'aboutEquipment',
       title: 'Sprzęt / obiektyw',
       type: 'string',
-      initialValue: 'Nikon D7100 · Nikkor 35mm f/1.8',
+      initialValue: 'Nikon D7200 · Nikkor 35mm f/1.8',
     }),
     defineField({
       name: 'aboutSecondaryText',
       title: 'Dodatkowy opis',
       type: 'text',
       rows: 4,
-      initialValue: 'Fotografuję Nikonem D7100. Nie zawodowo, lecz z potrzeby serca. Zatrzymuję chwile, które mają znaczenie.',
+      initialValue: 'Fotografuję Nikonem D7200. Nie zawodowo, lecz z potrzeby serca. Zatrzymuję chwile, które mają znaczenie.',
     }),
     defineField({
       name: 'contactEmail',

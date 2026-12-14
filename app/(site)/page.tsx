@@ -181,7 +181,7 @@ export default async function HomePage() {
                 {settings?.aboutTitle || 'O mnie & Pasje'}
               </h2>
               <p className="text-zinc-400 font-light leading-relaxed mb-6 max-w-xl">
-                {settings?.aboutSecondaryText || 'Fotografuję Nikonem D7100. Nie zawodowo, lecz z potrzeby serca. Zatrzymuję chwile, które mają znaczenie.'}
+                {settings?.aboutSecondaryText || 'Fotografuję Nikonem D7200. Nie zawodowo, lecz z potrzeby serca. Zatrzymuję chwile, które mają znaczenie.'}
               </p>
               <Link
                 href="/o-mnie"
