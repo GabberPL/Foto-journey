@@ -1,5 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Camera, ChevronRight, MapPin } from 'lucide-react';
+import { ArrowRight, Camera, MapPin } from 'lucide-react';
 import FeaturedPhotos from '@/components/featured-photos';
 import TravelMap from '@/components/travel-map';
 import TripCard from '@/components/trip-card';
@@ -52,12 +53,35 @@ export default async function HomePage() {
           <p className="text-base md:text-xl text-zinc-400 max-w-2xl mx-auto font-light leading-relaxed mb-8">
             {settings?.heroSubtitle || 'Niezawodowe kadry. Osobiste historie. Od ryków motocykli ADV, przez rytm Capoeiry, aż po ciszę makro i chaos ulic Tajlandii.'}
           </p>
-          <Link
-            href="/galeria"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-[#EAB308] hover:text-black transition-all duration-300"
-          >
-            {settings?.heroCtaLabel || 'Odkryj Galerię'} <ChevronRight size={18} />
-          </Link>
+          <div className="flex items-start justify-center gap-6 md:gap-10">
+            {[
+              { href: '/galeria', icon: 'galeria', label: 'Galeria' },
+              { href: '/wyprawy', icon: 'wyprawy', label: 'Wyprawy' },
+            ].map(({ href, icon, label }) => (
+              <Link key={href} href={href} className="group flex flex-col items-center gap-3">
+                {/* Szara ikona domyślnie, złota po najechaniu */}
+                <span className="relative block h-24 w-24 md:h-32 md:w-32">
+                  <Image
+                    src={`/icons/${icon}-szara.webp`}
+                    alt=""
+                    width={160}
+                    height={160}
+                    className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 group-hover:opacity-0"
+                  />
+                  <Image
+                    src={`/icons/${icon}.webp`}
+                    alt=""
+                    width={160}
+                    height={160}
+                    className="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                </span>
+                <span className="text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-colors duration-300 group-hover:text-[#EAB308]">
+                  {label}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Pas mapy — tożsamość dziennika podróży od pierwszego ekranu */}
