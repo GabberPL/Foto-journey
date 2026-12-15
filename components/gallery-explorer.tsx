@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 import PhotoGrid from './photo-grid';
 import { PHOTO_CATEGORIES } from '@/sanity/categories';
 import { normalizeCountryName } from '@/lib/map-data';
-import { getPhotoCategories } from '@/lib/utils';
+import { getCategorySlug, getPhotoCategories, resolveCategoryValue } from '@/lib/utils';
 import type { SanityPhoto } from '@/lib/types';
 
 const FILTER_TABS = [{ title: 'Wszystkie', value: 'all' }, ...PHOTO_CATEGORIES];
@@ -15,13 +15,14 @@ export default function GalleryExplorer({ photos }: { photos: SanityPhoto[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const activeCategory = searchParams.get('kategoria') ?? 'all';
+  const categoryParam = searchParams.get('kategoria');
+  const activeCategory = categoryParam ? resolveCategoryValue(categoryParam) : 'all';
   const activeCountry = searchParams.get('kraj');
   const activeSubcategory = searchParams.get('podkategoria');
 
   const setFilters = (category: string, country: string | null, subcategory: string | null = null) => {
     const params = new URLSearchParams();
-    if (category !== 'all') params.set('kategoria', category);
+    if (category !== 'all') params.set('kategoria', getCategorySlug(category));
     if (country) params.set('kraj', country);
     if (subcategory && category !== 'all') params.set('podkategoria', subcategory);
     const query = params.toString();

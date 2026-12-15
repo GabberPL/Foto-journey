@@ -7,6 +7,7 @@ import {
   ArrowUp, BookOpen, Camera, Map as MapIcon, Menu, Search, User, X,
 } from 'lucide-react';
 import { PHOTO_CATEGORIES } from '@/sanity/categories';
+import { getCategorySlug } from '@/lib/utils';
 
 const NAV_LINKS = [
   { name: 'Galeria', icon: Camera, href: '/galeria' },
@@ -30,7 +31,7 @@ const PALETTE_ENTRIES: PaletteEntry[] = [
   ...PHOTO_CATEGORIES.map((category) => ({
     label: category.title,
     hint: 'Kategoria',
-    href: `/galeria?kategoria=${encodeURIComponent(category.value)}`,
+    href: `/galeria?kategoria=${encodeURIComponent(getCategorySlug(category.value))}`,
     icon: Camera,
   })),
 ];

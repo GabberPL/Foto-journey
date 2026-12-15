@@ -11,7 +11,7 @@ import {
   fetchLatestTrip,
   fetchSiteSettings,
 } from '@/lib/queries';
-import { getImageUrl } from '@/lib/utils';
+import { getCategorySlug, getImageUrl } from '@/lib/utils';
 
 export const revalidate = 60;
 
@@ -139,7 +139,7 @@ export default async function HomePage() {
               {categories.map(({ title, value, count, cover }) => (
                 <Link
                   key={value}
-                  href={`/galeria?kategoria=${encodeURIComponent(value)}`}
+                  href={`/galeria?kategoria=${encodeURIComponent(getCategorySlug(value))}`}
                   className="scroll-reveal relative group aspect-[4/3] rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900"
                 >
                   {cover ? (
