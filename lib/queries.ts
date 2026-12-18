@@ -135,3 +135,10 @@ export const fetchTripBySlug = (slug: string) =>
     }`,
     { slug },
   );
+
+/** Okładki wypraw do losowego kafla „Wyprawy" w hero. */
+export const fetchTripCovers = (limit = 12) =>
+  client.fetch<{ _id: string; title: string; coverImage: unknown }[]>(
+    `*[_type == "trip" && defined(coverImage)] | order(coalesce(publishedAt, _createdAt) desc) [0...$limit] { _id, title, coverImage }`,
+    { limit },
+  );

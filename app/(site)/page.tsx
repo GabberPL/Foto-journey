@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Camera, MapPin } from 'lucide-react';
+import HeroSplit from '@/components/hero-split';
 import FeaturedPhotos from '@/components/featured-photos';
 import TravelMap from '@/components/travel-map';
 import TripCard from '@/components/trip-card';
@@ -10,18 +11,20 @@ import {
   fetchFeaturedPool,
   fetchLatestTrip,
   fetchSiteSettings,
+  fetchTripCovers,
 } from '@/lib/queries';
 import { getCategorySlug, getImageUrl } from '@/lib/utils';
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [settings, featuredPool, categories, countryMarkers, latestTrip] = await Promise.all([
+  const [settings, featuredPool, categories, countryMarkers, latestTrip, tripCovers] = await Promise.all([
     fetchSiteSettings().catch(() => null),
     fetchFeaturedPool().catch(() => []),
     fetchCategorySummaries().catch(() => []),
     fetchCountryMarkers().catch(() => []),
     fetchLatestTrip().catch(() => null),
+    fetchTripCovers().catch(() => []),
   ]);
 
   const heroBackgroundImage = getImageUrl(settings?.heroImage)
@@ -45,53 +48,24 @@ export default async function HomePage() {
           <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#050505]/90 via-[#050505]/40 to-transparent" />
         </div>
 
-        <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-6 pt-24 flex flex-col items-center justify-center text-center md:items-start md:text-left">
-          <p className="text-[#EAB308] font-mono text-sm mb-4 tracking-widest uppercase">
+        <div className="relative z-10 flex flex-col items-center text-center px-6 pt-20 md:pt-24 pb-3">
+          <p className="text-[#EAB308] font-mono text-xs md:text-sm mb-2 tracking-widest uppercase">
             {settings?.tagline || 'Uchwycić Ulotne'}
           </p>
-          <h1 className="text-4xl md:text-7xl font-bold text-white mb-6 tracking-tighter max-w-4xl">
+          <h1 className="text-3xl md:text-6xl font-bold text-white mb-3 tracking-tighter max-w-4xl">
             {settings?.heroTitle || 'Świat przez obiektyw Nikona.'}
           </h1>
-          <p className="text-base md:text-xl text-zinc-400 max-w-2xl font-light leading-relaxed mb-8 md:mb-10">
+          <p className="text-sm md:text-lg text-zinc-400 max-w-2xl font-light leading-relaxed">
             {settings?.heroSubtitle || 'Niezawodowe kadry. Osobiste historie. Od ryków motocykli ADV, przez rytm Capoeiry, aż po ciszę makro i chaos ulic Tajlandii.'}
           </p>
-          {/* Mobile: ikony w pionie pod tekstem; desktop: poziome kafelki przy lewej krawędzi */}
-          <div className="flex items-start justify-center gap-6 md:gap-4 md:items-stretch md:justify-start">
-            {[
-              { href: '/galeria', icon: 'galeria', label: 'Galeria', desc: 'Wszystkie kadry' },
-              { href: '/wyprawy', icon: 'wyprawy', label: 'Wyprawy', desc: 'Historie z trasy' },
-            ].map(({ href, icon, label, desc }) => (
-              <Link
-                key={href}
-                href={href}
-                className="group flex flex-col items-center gap-3 md:flex-row md:gap-4 md:rounded-2xl md:border md:border-zinc-800 md:bg-black/40 md:backdrop-blur-sm md:py-3 md:pl-3 md:pr-7 md:transition-colors md:duration-300 md:hover:border-[#EAB308]/60 md:hover:bg-black/60"
-              >
-                {/* Szara ikona domyślnie, złota po najechaniu */}
-                <span className="relative block h-24 w-24 md:h-20 md:w-20 shrink-0">
-                  <Image
-                    src={`/icons/${icon}-szara.webp`}
-                    alt=""
-                    width={160}
-                    height={160}
-                    className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 group-hover:opacity-0"
-                  />
-                  <Image
-                    src={`/icons/${icon}.webp`}
-                    alt=""
-                    width={160}
-                    height={160}
-                    className="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  />
-                </span>
-                <span className="flex flex-col md:items-start">
-                  <span className="text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-colors duration-300 group-hover:text-[#EAB308] md:text-base">
-                    {label}
-                  </span>
-                  <span className="hidden md:block text-sm text-zinc-500 mt-0.5">{desc}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
+        </div>
+
+        {/* Galeria / Wyprawy — prostokąt rozcięty nierównym skosem, losowe zdjęcia */}
+        <div className="relative z-10 flex-1 min-h-[240px] md:min-h-[200px] w-full px-2 md:px-6 py-2">
+          <HeroSplit
+            galleryImages={featuredPool.map((photo) => ({ _id: photo._id, title: photo.title, image: photo.image }))}
+            tripCovers={tripCovers.map((trip) => ({ _id: trip._id, title: trip.title, image: trip.coverImage }))}
+          />
         </div>
 
         {/* Pas mapy — tożsamość dziennika podróży od pierwszego ekranu */}
