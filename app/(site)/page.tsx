@@ -38,29 +38,36 @@ export default async function HomePage() {
           <img
             src={heroBackgroundImage}
             alt=""
-            className="w-full h-full object-cover opacity-30 grayscale"
+            className="w-full h-full object-cover opacity-30 md:opacity-45 grayscale"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-[#050505]/80" />
+          {/* Desktop: przyciemnienie od lewej, żeby tekst czytał się na zdjęciu, a twarz po prawej zostawała widoczna */}
+          <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#050505]/90 via-[#050505]/40 to-transparent" />
         </div>
 
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pt-24">
+        <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-6 pt-24 flex flex-col items-center justify-center text-center md:items-start md:text-left">
           <p className="text-[#EAB308] font-mono text-sm mb-4 tracking-widest uppercase">
             {settings?.tagline || 'Uchwycić Ulotne'}
           </p>
           <h1 className="text-4xl md:text-7xl font-bold text-white mb-6 tracking-tighter max-w-4xl">
             {settings?.heroTitle || 'Świat przez obiektyw Nikona.'}
           </h1>
-          <p className="text-base md:text-xl text-zinc-400 max-w-2xl mx-auto font-light leading-relaxed mb-8">
+          <p className="text-base md:text-xl text-zinc-400 max-w-2xl font-light leading-relaxed mb-8 md:mb-10">
             {settings?.heroSubtitle || 'Niezawodowe kadry. Osobiste historie. Od ryków motocykli ADV, przez rytm Capoeiry, aż po ciszę makro i chaos ulic Tajlandii.'}
           </p>
-          <div className="flex items-start justify-center gap-6 md:gap-10">
+          {/* Mobile: ikony w pionie pod tekstem; desktop: poziome kafelki przy lewej krawędzi */}
+          <div className="flex items-start justify-center gap-6 md:gap-4 md:items-stretch md:justify-start">
             {[
-              { href: '/galeria', icon: 'galeria', label: 'Galeria' },
-              { href: '/wyprawy', icon: 'wyprawy', label: 'Wyprawy' },
-            ].map(({ href, icon, label }) => (
-              <Link key={href} href={href} className="group flex flex-col items-center gap-3">
+              { href: '/galeria', icon: 'galeria', label: 'Galeria', desc: 'Wszystkie kadry' },
+              { href: '/wyprawy', icon: 'wyprawy', label: 'Wyprawy', desc: 'Historie z trasy' },
+            ].map(({ href, icon, label, desc }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex flex-col items-center gap-3 md:flex-row md:gap-4 md:rounded-2xl md:border md:border-zinc-800 md:bg-black/40 md:backdrop-blur-sm md:py-3 md:pl-3 md:pr-7 md:transition-colors md:duration-300 md:hover:border-[#EAB308]/60 md:hover:bg-black/60"
+              >
                 {/* Szara ikona domyślnie, złota po najechaniu */}
-                <span className="relative block h-24 w-24 md:h-32 md:w-32">
+                <span className="relative block h-24 w-24 md:h-20 md:w-20 shrink-0">
                   <Image
                     src={`/icons/${icon}-szara.webp`}
                     alt=""
@@ -76,8 +83,11 @@ export default async function HomePage() {
                     className="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
                 </span>
-                <span className="text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-colors duration-300 group-hover:text-[#EAB308]">
-                  {label}
+                <span className="flex flex-col md:items-start">
+                  <span className="text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-colors duration-300 group-hover:text-[#EAB308] md:text-base">
+                    {label}
+                  </span>
+                  <span className="hidden md:block text-sm text-zinc-500 mt-0.5">{desc}</span>
                 </span>
               </Link>
             ))}
@@ -85,7 +95,7 @@ export default async function HomePage() {
         </div>
 
         {/* Pas mapy — tożsamość dziennika podróży od pierwszego ekranu */}
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 pb-6">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pb-8">
           <div className="flex items-center justify-between mb-2 px-1">
             <p className="text-xs font-mono uppercase tracking-widest text-zinc-500">
               <MapPin size={12} className="inline -mt-0.5 mr-1.5 text-[#EAB308]" />
@@ -98,7 +108,7 @@ export default async function HomePage() {
           <TravelMap
             markers={countryMarkers}
             showZoomControl={false}
-            className="h-36 md:h-48 rounded-2xl border border-zinc-800"
+            className="h-36 md:h-52 rounded-2xl border border-zinc-800"
           />
         </div>
       </section>
