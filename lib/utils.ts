@@ -7,6 +7,28 @@ export const getPhotoCategories = (category: SanityPhoto['category']): string[] 
   return category ? [category] : [];
 };
 
+// Przyjazne adresy kategorii w URL (?kategoria=reportaz); wartość w Sanity zostaje bez zmian
+const CATEGORY_SLUGS: Record<string, string> = {
+  ADV: 'moto',
+  Travel: 'podroze',
+  Nature: 'natura',
+  Street: 'street',
+  Wedding: 'reportaz',
+  Sports: 'sport',
+};
+
+export const getCategorySlug = (value: string) => CATEGORY_SLUGS[value] ?? value;
+
+/** Parametr z adresu (slug albo stara wartość, np. „Wedding”) → wartość kategorii z Sanity. */
+export const resolveCategoryValue = (param: string) => {
+  const needle = param.toLowerCase();
+  return (
+    PHOTO_CATEGORIES.find(
+      (category) => category.value.toLowerCase() === needle || getCategorySlug(category.value) === needle,
+    )?.value ?? param
+  );
+};
+
 export const getCategoryTitle = (value: string) =>
   PHOTO_CATEGORIES.find((category) => category.value.toLowerCase() === value.toLowerCase())?.title ?? value;
 
